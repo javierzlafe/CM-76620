@@ -1,0 +1,14 @@
+<h2>{{titulo}}</h2>
+
+{{#if hayProductos}}
+<ul>
+    {{#each productos}}
+    <li>
+    <strong>{{this.nombre}}</strong>- ${{this.precio}}
+    </li>
+
+    {{/each}}
+</ul>
+{{else}}
+<p>no hay productos</p>
+{{/if}}
