@@ -10,9 +10,8 @@ app.use(express.json()); // middleware para parsear JSON en el body de las reque
 app.get("/usuarios", async (req, res) => {
   try {
     const db = await connectDB(); // obtenemos la instancia de la DB
-    const filtro = {}; // filtro por defecto vacío para traer todos
-    // si vienen queries, las podríamos mapear (ej: ?ciudad=BA)
-    if (req.query.ciudad) { // si en la URL se pasó ?ciudad=...
+    const filtro = {}; // filtro por defecto vacío 
+    if (req.query.ciudad) { 
       filtro.ciudad = req.query.ciudad; // agregamos la condición al filtro
     }
     const usuarios = await db.collection("usuarios").find(filtro).toArray(); // ejecutamos find y convertimos a array
